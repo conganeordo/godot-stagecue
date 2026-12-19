@@ -2,6 +2,8 @@
 
 **舞台就绪，剧情开始。** StageCue 是 Godot 4.8 的模块化剧情播放器：负责对白、分支选择和舞台演出，不接管游戏的存档、选篇或逻辑。纯 GDScript，[MIT](LICENSE)。
 
+> 第一次写剧情？跟着 **[stageScript 中文教程：最后一班渡船](docs/stagescript/)**，不用写 GDScript，从第一句台词做到两个结局和带立绘、音乐的演出。
+
 ## 快速开始
 
 1. 将 [`addons/story_player/`](addons/story_player/) 复制到你的 Godot 项目，无需启用编辑器插件。
@@ -32,4 +34,4 @@ pwsh -File ./tools/Pack-StoryPlayer.ps1
 pwsh -File ./tests/Test-Package.ps1 -Zip ./dist/StoryPlayer-Godot4.8-v0.1.0-mit.zip -Godot godot
 ```
 
-StageCue 是项目名；现有 `story_player` 路径和 API 保持不变。首个公开测试版计划为 `v0.1.0`。
+StageCue 是项目名；现有 `story_player` 路径和 API 保持不变。[下载 v0.1.0 公开测试版](https://github.com/conganeordo/godot-stagecue/releases/tag/v0.1.0)。

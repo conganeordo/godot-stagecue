@@ -1,0 +1,21 @@
+@stage 2
+bg waiting_hall
+music night_water
+show lan lan_portrait right 岚
+
+岚：现在上船，还是留下找那把伞？
+? 现在上船 -> 上船
+* 留在候船厅 -> 留下
+
+::上船
+sfx ferry_bell
+bg ferry_deck
+岚：听，开船铃响了。
+music none
+end 上船
+
+::留下
+exit lan
+旁白：你在长椅下找到了那把伞。
+music none
+end 留下
