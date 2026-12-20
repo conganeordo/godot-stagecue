@@ -35,3 +35,5 @@ pwsh -File ./tests/Test-Package.ps1 -Zip ./dist/StoryPlayer-Godot4.8-v0.1.0-mit.
 ```
 
 StageCue 是项目名；现有 `story_player` 路径和 API 保持不变。[下载 v0.1.0 公开测试版](https://github.com/conganeordo/godot-stagecue/releases/tag/v0.1.0)。
+
+每次 PR 会在 [GitHub Actions](https://github.com/conganeordo/godot-stagecue/actions/workflows/pr-validation.yml) 上用 Godot 4.8 无头运行三个教程剧本和最小宿主测试。可用 `pwsh -File ./tests/Test-PullRequest.ps1 -Godot godot` 本地复跑。

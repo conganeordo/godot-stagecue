@@ -1,0 +1,45 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stagecue-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headless:
+    name: Godot 4.8 · Tutorial and host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and verify Godot 4.8 stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=Godot_v4.8-stable_linux.x86_64
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --max-time 90 --output "$name.zip" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/$name.zip"
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  $name.zip" | sha256sum --check --strict
+          unzip -q "$name.zip" "$name"
+          chmod +x "$name"
+          "./$name" --version
+
+      - name: Import a clean project and run tutorial and host suites
+        shell: pwsh
+        run: |
+          $godot = Join-Path $env:RUNNER_TEMP 'Godot_v4.8-stable_linux.x86_64'
+          ./tests/Test-PullRequest.ps1 -Godot $godot
